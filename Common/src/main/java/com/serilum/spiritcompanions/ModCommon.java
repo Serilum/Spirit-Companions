@@ -1,8 +1,8 @@
 package com.serilum.spiritcompanions;
 
-import com.natamus.collective.functions.CreativeModeTabFunctions;
-import com.natamus.collective.services.Services;
-import com.natamus.collective.translations.ServerTranslationPack;
+import com.serilum.collective.functions.CreativeModeTabFunctions;
+import com.serilum.collective.services.Services;
+import com.serilum.collective.translations.ServerTranslationPack;
 import com.serilum.spiritcompanions.config.ConfigHandler;
 import com.serilum.spiritcompanions.data.SpiritItems;
 import com.serilum.spiritcompanions.item.EmptySpiritLanternItem;

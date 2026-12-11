@@ -17,8 +17,9 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -83,7 +84,7 @@ public class UtilClient {
 			desaturateImage(image, colourPercentage / 100.0F);
 
 			Identifier spiritTexture = Identifier.fromNamespaceAndPath(Reference.MOD_ID, "spirit/" + texture.getNamespace() + "/" + texture.getPath() + "/" + colourPercentage);
-			minecraft.getTextureManager().register(spiritTexture, new DynamicTexture(spiritTexture::toString, image));
+			minecraft.getTextureManager().registerProvider(spiritTexture, new ExternalTextureProvider(TextureResources.from2dImage(spiritTexture::toString, image)));
 			return spiritTexture;
 		}
 		catch (Exception ignored) {
@@ -223,7 +224,7 @@ public class UtilClient {
 		float z1 = shadowPiece.relativeZ() + (float)bounds.maxZ;
 
 		float heightAboveSurface = -y;
-		float heightFade = Mth.clamp(1.0F - heightAboveSurface, 0.0F, 1.0F);
+		float heightFade = Math.clamp(1.0F - heightAboveSurface, 0.0F, 1.0F);
 		if (heightFade <= 0.0F) {
 			return;
 		}
@@ -317,7 +318,7 @@ public class UtilClient {
 		int rgb = ARGB.srgbLerp(wave, spiritColourFrom, spiritColourTo);
 
 		int baseAlpha = Math.round((100 - translucencyPercentage) * 2.55F);
-		int alpha = Mth.clamp(Mth.lerpInt(wave, baseAlpha - 5, baseAlpha + 5), 0, 255);
+		int alpha = Math.clamp(Mth.lerpInt(wave, baseAlpha - 5, baseAlpha + 5), 0, 255);
 		return ARGB.color(alpha, rgb);
 	}
 

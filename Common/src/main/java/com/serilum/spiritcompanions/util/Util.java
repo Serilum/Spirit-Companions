@@ -1,6 +1,6 @@
 package com.serilum.spiritcompanions.util;
 
-import com.natamus.collective.services.Services;
+import com.serilum.collective.services.Services;
 import com.serilum.spiritcompanions.config.ConfigHandler;
 import com.serilum.spiritcompanions.data.PendingSpiritReturn;
 import com.serilum.spiritcompanions.data.SpiritItems;
@@ -108,13 +108,13 @@ public class Util {
 		}
 
 		float elapsedTicks = husk.level().getGameTime() - Services.ENTITYDATA.getInt(husk, huskSinceDataId, 0);
-		return Mth.clamp(1.0F - elapsedTicks / (ConfigHandler.huskWitherSeconds * 20.0F), 0.0F, 1.0F);
+		return Math.clamp(1.0F - elapsedTicks / (ConfigHandler.huskWitherSeconds * 20.0F), 0.0F, 1.0F);
 	}
 
 	public static float getSpiritAppearProgress(Entity spirit) {
 		float elapsedTicks = spirit.level().getGameTime() - Services.ENTITYDATA.getInt(spirit, spiritSinceDataId, 0);
 		float appearTicks = Services.ENTITYDATA.getInt(spirit, spiritAppearTicksDataId, 60);
-		return Mth.clamp(elapsedTicks / appearTicks, 0.0F, 1.0F);
+		return Math.clamp(elapsedTicks / appearTicks, 0.0F, 1.0F);
 	}
 
 	public static void updateHusk(ServerLevel serverLevel, Mob husk) {
@@ -315,7 +315,7 @@ public class Util {
 			return -1.0F;
 		}
 
-		return Mth.clamp(elapsedTicks / extractionTicks, 0.0F, 1.0F);
+		return Math.clamp(elapsedTicks / extractionTicks, 0.0F, 1.0F);
 	}
 
 	public static boolean isBeingExtracted(Entity entity) {

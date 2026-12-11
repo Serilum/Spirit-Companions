@@ -1,6 +1,6 @@
 package com.serilum.spiritcompanions.util;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.spiritcompanions.config.ConfigHandler;
 import com.serilum.spiritcompanions.data.Constants;
 import com.serilum.spiritcompanions.data.Variables;

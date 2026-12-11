@@ -30,7 +30,6 @@
   	"WolfCollarLayerMixin"
   ],
   "server": [
-
   ],
   "injectors": {
     "defaultRequire": 1

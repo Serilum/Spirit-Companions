@@ -1,7 +1,7 @@
 package com.serilum.spiritcompanions;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.spiritcompanions.cmds.CommandSpiritCompanions;
 import com.serilum.spiritcompanions.util.Reference;
 import net.fabricmc.api.ModInitializer;
